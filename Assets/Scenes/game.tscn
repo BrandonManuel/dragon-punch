@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://1mtrmnvge7i2" path="res://Assets/Scripts/game.gd" id="1_lcp10"]
 [ext_resource type="PackedScene" uid="uid://m5kdt21sku7o" path="res://Assets/Scenes/player.tscn" id="1_nbu75"]
 [ext_resource type="PackedScene" uid="uid://0k47jqjqahvw" path="res://Assets/Scenes/bob.tscn" id="2_pfbgl"]
+[ext_resource type="AudioStream" uid="uid://co3kyrsfub88h" path="res://Assets/Songs/WAVs/theme.wav" id="4_pb48a"]
 
 [node name="Game" type="Node2D" unique_id=232270131]
 script = ExtResource("1_lcp10")
@@ -15,6 +16,12 @@ position = Vector2(0, 77)
 
 [node name="Bob" parent="." unique_id=879145682 instance=ExtResource("2_pfbgl")]
 position = Vector2(0, 40)
+
+[node name="BackgroundMusicPlayer" type="AudioStreamPlayer" parent="." unique_id=1720688795]
+stream = ExtResource("4_pb48a")
+
+[node name="SoundEffectPlayer" type="AudioStreamPlayer" parent="." unique_id=653715606]
+bus = &"Effects"
 
 [connection signal="punch" from="Player" to="Bob" method="_on_player_punch"]
 [connection signal="frame_changed" from="Player/AnimatedSprite2D" to="Player" method="_on_animated_sprite_2d_frame_changed"]

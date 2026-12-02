@@ -1,9 +1,12 @@
 extends CharacterBody2D
 
+class_name Player
+
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 @onready var block_timer: Timer = $BlockTimer
 
 @export var successful_block_time: float = 1.0
+@export var player_hit_sound: AudioStream
 
 # globals
 var queued_punch_animation = ''
@@ -11,11 +14,13 @@ var flip = false
 
 # state
 var blocking: bool = false
+var hit_stun: bool = false
 
 # signals
 signal punch
 signal dodge
 signal blocked
+signal player_hit
 
 func _ready() -> void:
 	block_timer.timeout.connect(toggle_block_off)
@@ -34,7 +39,7 @@ func handle_input() -> void:
 	var animation := 'idle'
 		
 #	handle block
-	if Input.is_action_pressed("down"):
+	if Input.is_action_pressed("block"):
 		animated_sprite_2d.play('block')
 		return
 		
@@ -42,7 +47,7 @@ func handle_input() -> void:
 	if Input.is_action_just_pressed("punch_left") or Input.is_action_just_pressed("punch_right"):
 		animation = 'punch_windup'
 		queued_punch_animation = "punch_low"
-		if Input.is_action_pressed("up"):
+		if Input.is_action_pressed("high_punch"):
 			queued_punch_animation = "punch_high"
 			
 		if Input.is_action_just_pressed("punch_right"):
@@ -59,6 +64,9 @@ func handle_input() -> void:
 	animated_sprite_2d.play(animation)
 
 func is_hit(flip: bool) -> void:
+	if hit_stun:
+		return
+		
 	var hit := false
 	var animation := 'hit_right'
 	if not animated_sprite_2d.is_playing():
@@ -76,6 +84,8 @@ func is_hit(flip: bool) -> void:
 			animation = 'hit_left'
 			
 		animated_sprite_2d.play(animation)
+		player_hit.emit(player_hit_sound)
+		hit_stun = true
 	else:
 		dodge.emit()
 
@@ -91,6 +101,7 @@ func _on_animated_sprite_2d_animation_finished() -> void:
 		flip = false
 		queued_punch_animation = ''
 	else:
+		hit_stun = false
 	#	reset sprite flip after animation is complete
 		animated_sprite_2d.flip_h = false
 		animated_sprite_2d.play("idle")

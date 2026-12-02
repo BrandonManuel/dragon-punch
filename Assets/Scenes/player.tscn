@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://dhj4oket1j42r" path="res://Assets/Sprites/boxer_player.png" id="1_6cd4h"]
 [ext_resource type="Script" uid="uid://sumx7h181rpp" path="res://Assets/Scripts/player.gd" id="1_7dd06"]
+[ext_resource type="AudioStream" uid="uid://d6yjd2iihw4y" path="res://Assets/Sounds/player_hit.wav" id="2_38rej"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_n3wst"]
 radius = 13.0
@@ -235,7 +236,7 @@ animations = [{
 "speed": 10.0
 }, {
 "frames": [{
-"duration": 1.0,
+"duration": 4.0,
 "texture": SubResource("AtlasTexture_35grl")
 }],
 "loop": 0,
@@ -255,6 +256,7 @@ animations = [{
 motion_mode = 1
 script = ExtResource("1_7dd06")
 successful_block_time = 0.5
+player_hit_sound = ExtResource("2_38rej")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=268615705]
 position = Vector2(0, 28)
@@ -262,7 +264,7 @@ shape = SubResource("CapsuleShape2D_n3wst")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1825198059]
 sprite_frames = SubResource("SpriteFrames_cea73")
-animation = &"block"
+animation = &"punch_low"
 
 [node name="BlockTimer" type="Timer" parent="." unique_id=580788456]
 

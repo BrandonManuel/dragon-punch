@@ -18,6 +18,9 @@ extends AnimatedSprite2D
 
 @export var hit_stun_time: float
 
+@export var boxer_hit_sound: AudioStream
+@export var boxer_blocked_sound: AudioStream
+
 var starting_position: Vector2
 
 # tween
@@ -31,6 +34,8 @@ var blocked: bool = false
 
 # signals
 signal punch
+signal boxer_hit
+signal boxer_blocked
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

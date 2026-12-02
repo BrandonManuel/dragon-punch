@@ -3,6 +3,8 @@
 [ext_resource type="PackedScene" uid="uid://b38doq6uylmw2" path="res://Assets/Scenes/boxer.tscn" id="1_kwswv"]
 [ext_resource type="Script" uid="uid://daq512syagth4" path="res://Assets/Scripts/bob.gd" id="2_6tih0"]
 [ext_resource type="Texture2D" uid="uid://4fi7qqwxgsxy" path="res://Assets/Sprites/boxer_enemy.png" id="2_touob"]
+[ext_resource type="AudioStream" uid="uid://dd5x6u7taj4ku" path="res://Assets/Sounds/boxer_hit.wav" id="4_7d4hu"]
+[ext_resource type="AudioStream" uid="uid://corwvotnwh6di" path="res://Assets/Sounds/blocked.wav" id="5_u68jg"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_pt7vr"]
 atlas = ExtResource("2_touob")
@@ -253,6 +255,5 @@ attack_min_timer = 1.5
 attack_max_timer = 4.0
 was_dodged_wait_time = 0.5
 hit_stun_time = 2.0
-
-[node name="HitStunTimer" parent="." index="3" unique_id=776436518]
-one_shot = true
+boxer_hit_sound = ExtResource("4_7d4hu")
+boxer_blocked_sound = ExtResource("5_u68jg")

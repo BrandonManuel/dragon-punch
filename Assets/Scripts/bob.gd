@@ -26,10 +26,14 @@ func _on_player_punch(high: bool, flip: bool) -> void:
 				else:
 					play('hit_high_left')
 		else:
+#			need to explicitly stop hit stun animation
+			stop()
 			play('hit_low')
 			
 		if not hit_stun_timer.time_left:
 			hit_stun_timer.start(hit_stun_time)
+			
+		boxer_hit.emit(boxer_hit_sound)
 	elif not animation.contains('punch'):
 		can_attack = false
 		attack_timer.paused = true
@@ -40,6 +44,7 @@ func _on_player_punch(high: bool, flip: bool) -> void:
 			play('block_high')
 		else:
 			play('block_low')
+		boxer_blocked.emit(boxer_blocked_sound)
 
 func _process(delta: float) -> void:
 	if blocked:
