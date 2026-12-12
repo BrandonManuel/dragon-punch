@@ -4,10 +4,10 @@ func _ready() -> void:
 	attack_timer.timeout.connect(attack)
 	animation_finished.connect(handle_animation_finished)
 	
-	print('Bob ready')
+	name = 'Bob'
 	super()
 	
-func _on_player_punch(high: bool, flip: bool) -> void:
+func _on_player_punch(high: bool, flip: bool, player_damage: float) -> void:
 	if is_vulnerable:
 		can_attack = false
 		position = starting_position
@@ -34,6 +34,7 @@ func _on_player_punch(high: bool, flip: bool) -> void:
 			hit_stun_timer.start(hit_stun_time)
 			
 		boxer_hit.emit(boxer_hit_sound)
+		health = health - player_damage
 	elif not animation.contains('punch'):
 		can_attack = false
 		attack_timer.paused = true
@@ -58,7 +59,7 @@ func _process(delta: float) -> void:
 		if frame == sprite_frames.get_frame_count(animation) - 1:
 			is_vulnerable = true
 		elif frame == sprite_frames.get_frame_count(animation) - 2:
-			punch.emit(flip_h)
+			punch.emit(flip_h, boxer_damage)
 	elif animation.contains('stun') or hit_stun_timer.time_left:
 		is_vulnerable = true
 	else:

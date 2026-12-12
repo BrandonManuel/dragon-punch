@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://ble3gydsh68wr"]
+
+[ext_resource type="Script" uid="uid://vrlb8ad05alc" path="res://Assets/Scripts/name_health_hud.gd" id="1_ye4tb"]
+
+[node name="NameHealthHud" type="VBoxContainer" unique_id=905689950]
+custom_minimum_size = Vector2(250, 0)
+script = ExtResource("1_ye4tb")
+
+[node name="Label" type="Label" parent="." unique_id=1099414676]
+layout_mode = 2
+text = "Character Name"
+horizontal_alignment = 1
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=1847788202]
+modulate = Color(1, 0, 0, 1)
+layout_mode = 2
+show_percentage = false

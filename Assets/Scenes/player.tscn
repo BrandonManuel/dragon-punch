@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://dhj4oket1j42r" path="res://Assets/Sprites/boxer_player.png" id="1_6cd4h"]
 [ext_resource type="Script" uid="uid://sumx7h181rpp" path="res://Assets/Scripts/player.gd" id="1_7dd06"]
 [ext_resource type="AudioStream" uid="uid://d6yjd2iihw4y" path="res://Assets/Sounds/player_hit.wav" id="2_38rej"]
+[ext_resource type="AudioStream" uid="uid://corwvotnwh6di" path="res://Assets/Sounds/blocked.wav" id="3_t1xgp"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_n3wst"]
 radius = 13.0
@@ -257,6 +258,8 @@ motion_mode = 1
 script = ExtResource("1_7dd06")
 successful_block_time = 0.5
 player_hit_sound = ExtResource("2_38rej")
+player_block_sound = ExtResource("3_t1xgp")
+hud_name = "Player"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=268615705]
 position = Vector2(0, 28)

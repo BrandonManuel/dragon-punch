@@ -21,6 +21,11 @@ extends AnimatedSprite2D
 @export var boxer_hit_sound: AudioStream
 @export var boxer_blocked_sound: AudioStream
 
+@export var health: float = 200.0
+@export var boxer_damage: float = 10.0
+
+# properties
+var hud_name: String
 var starting_position: Vector2
 
 # tween
@@ -48,9 +53,6 @@ func _ready() -> void:
 	animation_finished.connect(idle_wait)
 	
 	idle()
-	
-	print('Boxer ready')
-
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -87,6 +89,7 @@ func reset() -> void:
 	position_tween.tween_property(self, "position", starting_position, .05)
 	
 	if animation == 'hit_stun' or not is_playing() and animation != 'idle':
+		pause()
 		idle()
 
 func was_dodged() -> void:

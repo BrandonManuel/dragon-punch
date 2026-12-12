@@ -13,8 +13,10 @@ func _ready() -> void:
 	background_music_player.play()
 	
 	player.player_hit.connect(play_sound_effect)
+	player.player_blocked.connect(play_sound_effect)
 	bob.boxer_hit.connect(play_sound_effect)
 	bob.boxer_blocked.connect(play_sound_effect)
+
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

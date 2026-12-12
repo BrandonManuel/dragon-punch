@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://m5kdt21sku7o" path="res://Assets/Scenes/player.tscn" id="1_nbu75"]
 [ext_resource type="PackedScene" uid="uid://0k47jqjqahvw" path="res://Assets/Scenes/bob.tscn" id="2_pfbgl"]
 [ext_resource type="AudioStream" uid="uid://co3kyrsfub88h" path="res://Assets/Songs/WAVs/theme.wav" id="4_pb48a"]
+[ext_resource type="PackedScene" uid="uid://ble3gydsh68wr" path="res://Assets/Scenes/name_health_hud.tscn" id="5_hni1o"]
 
 [node name="Game" type="Node2D" unique_id=232270131]
 script = ExtResource("1_lcp10")
@@ -22,6 +23,34 @@ stream = ExtResource("4_pb48a")
 
 [node name="SoundEffectPlayer" type="AudioStreamPlayer" parent="." unique_id=653715606]
 bus = &"Effects"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=814471104]
+
+[node name="UI" type="Control" parent="CanvasLayer" unique_id=368840197]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TopHUD" type="HBoxContainer" parent="CanvasLayer/UI" unique_id=1781351925]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -252.0
+offset_right = 252.0
+offset_bottom = 31.0
+grow_horizontal = 2
+
+[node name="PlayerHealthHud" parent="CanvasLayer/UI/TopHUD" unique_id=905689950 node_paths=PackedStringArray("player") instance=ExtResource("5_hni1o")]
+layout_mode = 2
+player = NodePath("../../../../Player")
+
+[node name="BobHealthHud" parent="CanvasLayer/UI/TopHUD" unique_id=1220070477 node_paths=PackedStringArray("boxer") instance=ExtResource("5_hni1o")]
+layout_mode = 2
+boxer = NodePath("../../../../Bob")
 
 [connection signal="punch" from="Player" to="Bob" method="_on_player_punch"]
 [connection signal="frame_changed" from="Player/AnimatedSprite2D" to="Player" method="_on_animated_sprite_2d_frame_changed"]
