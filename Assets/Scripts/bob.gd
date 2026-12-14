@@ -14,6 +14,8 @@ func _on_player_punch(high: bool, flip: bool, player_damage: float) -> void:
 		position_tween = create_tween()
 		position_tween.tween_property(self, "position", starting_position + Vector2(0, -5), .1)
 		
+#			need to explicitly stop hit stun animation
+		stop()
 		if high:
 			if flip:
 				if flip_h:
@@ -26,15 +28,13 @@ func _on_player_punch(high: bool, flip: bool, player_damage: float) -> void:
 				else:
 					play('hit_high_left')
 		else:
-#			need to explicitly stop hit stun animation
-			stop()
 			play('hit_low')
 			
 		if not hit_stun_timer.time_left:
 			hit_stun_timer.start(hit_stun_time)
 			
-		boxer_hit.emit(boxer_hit_sound)
 		health = health - player_damage
+		boxer_hit.emit(boxer_hit_sound)
 	elif not animation.contains('punch'):
 		can_attack = false
 		attack_timer.paused = true

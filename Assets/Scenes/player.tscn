@@ -267,7 +267,7 @@ shape = SubResource("CapsuleShape2D_n3wst")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1825198059]
 sprite_frames = SubResource("SpriteFrames_cea73")
-animation = &"punch_low"
+animation = &"punch_high"
 
 [node name="BlockTimer" type="Timer" parent="." unique_id=580788456]
 

@@ -75,7 +75,7 @@ func idle_wait() -> void:
 			return
 			
 		reset()
-		play('idle')
+		idle()
 		idle_timer.start(wait_time)
 		return
 		
@@ -113,6 +113,9 @@ func reset_blocked_flag() -> void:
 	blocked = false
 	can_attack = true
 	reset()
+	
+func knocked_out() -> void:
+	print(self, ' is knocked out')
 
 func _on_animation_finished() -> void:
 	flip_h = false

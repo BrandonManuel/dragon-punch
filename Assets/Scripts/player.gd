@@ -88,18 +88,21 @@ func is_hit(flip: bool, boxer_damage: float) -> void:
 		block_timer.start(successful_block_time)
 		
 	if hit:
+		health = health - boxer_damage
 		if flip:
 			animation = 'hit_left'
 			
 		animated_sprite_2d.play(animation)
 		player_hit.emit(player_hit_sound)
 		hit_stun = true
-		health = health - boxer_damage
 	else:
 		dodge.emit()
 
 func toggle_block_off() -> void:
 	blocking = false
+
+func knocked_out() -> void:
+	print(self, ' is knocked out')
 
 func _on_animated_sprite_2d_animation_finished() -> void:
 #	play appropriate punch after windup

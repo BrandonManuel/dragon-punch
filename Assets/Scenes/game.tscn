@@ -9,21 +9,6 @@
 [node name="Game" type="Node2D" unique_id=232270131]
 script = ExtResource("1_lcp10")
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1455889871]
-
-[node name="Player" parent="." unique_id=718274760 instance=ExtResource("1_nbu75")]
-z_index = 1
-position = Vector2(0, 77)
-
-[node name="Bob" parent="." unique_id=879145682 instance=ExtResource("2_pfbgl")]
-position = Vector2(0, 40)
-
-[node name="BackgroundMusicPlayer" type="AudioStreamPlayer" parent="." unique_id=1720688795]
-stream = ExtResource("4_pb48a")
-
-[node name="SoundEffectPlayer" type="AudioStreamPlayer" parent="." unique_id=653715606]
-bus = &"Effects"
-
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=814471104]
 
 [node name="UI" type="Control" parent="CanvasLayer" unique_id=368840197]
@@ -51,6 +36,21 @@ player = NodePath("../../../../Player")
 [node name="BobHealthHud" parent="CanvasLayer/UI/TopHUD" unique_id=1220070477 node_paths=PackedStringArray("boxer") instance=ExtResource("5_hni1o")]
 layout_mode = 2
 boxer = NodePath("../../../../Bob")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1455889871]
+
+[node name="Player" parent="." unique_id=718274760 instance=ExtResource("1_nbu75")]
+z_index = 1
+position = Vector2(0, 77)
+
+[node name="Bob" parent="." unique_id=879145682 instance=ExtResource("2_pfbgl")]
+position = Vector2(0, 40)
+
+[node name="BackgroundMusicPlayer" type="AudioStreamPlayer" parent="." unique_id=1720688795]
+stream = ExtResource("4_pb48a")
+
+[node name="SoundEffectPlayer" type="AudioStreamPlayer" parent="." unique_id=653715606]
+bus = &"Effects"
 
 [connection signal="punch" from="Player" to="Bob" method="_on_player_punch"]
 [connection signal="frame_changed" from="Player/AnimatedSprite2D" to="Player" method="_on_animated_sprite_2d_frame_changed"]
